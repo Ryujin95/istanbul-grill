@@ -2,26 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://istanbul-grill-hytk.vercel.app/</loc>
-    <lastmod>2025-01-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://istanbul-grill-hytk.vercel.app/entree</loc>
-    <lastmod>2025-01-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://istanbul-grill-hytk.vercel.app/menu</loc>
-    <lastmod>2025-01-21</lastmod>
+    <loc>https://istanbul-grill-hytk.vercel.app/sandwich</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://istanbul-grill-hytk.vercel.app/contact</loc>
-    <lastmod>2025-01-21</lastmod>
+    <loc>https://istanbul-grill-hytk.vercel.app/assiettes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/boissons</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/desserts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/pizzas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/divers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/mentions-legales</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://istanbul-grill-hytk.vercel.app/cgu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

@@ -6,6 +6,8 @@ import { NavLink } from 'react-router-dom';
 const Header = () => {
   const [isPlatsOpen, setIsPlatsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const hasHoverPointer = () =>
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const closeMobileMenu = () => {
     setIsPlatsOpen(false);
     setIsMobileMenuOpen(false);
@@ -43,7 +45,7 @@ const Header = () => {
         <button
           type="button"
           className={styles.menuToggle}
-          aria-label="Ouvrir le menu"
+          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={isMobileMenuOpen}
           aria-controls="main-navigation"
           onClick={toggleMobileMenu}
@@ -81,8 +83,12 @@ const Header = () => {
 
         <div
           className={`${styles.dropdown} ${isPlatsOpen ? styles.open : ""}`}
-          onMouseEnter={() => setIsPlatsOpen(true)}
-          onMouseLeave={() => setIsPlatsOpen(false)}
+          onMouseEnter={() => {
+            if (hasHoverPointer()) setIsPlatsOpen(true);
+          }}
+          onMouseLeave={() => {
+            if (hasHoverPointer()) setIsPlatsOpen(false);
+          }}
         >
           <button
             type="button"

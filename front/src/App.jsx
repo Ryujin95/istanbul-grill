@@ -31,14 +31,18 @@ const pageTitles = {
   "/cgu": "CGU | Istanbul Grill",
 };
 
+const siteOrigin = "https://istanbul-grill-hytk.vercel.app";
+
 function AppContent() {
   const { pathname } = useLocation();
-  const title = pageTitles[pathname] ?? "Page introuvable | Istanbul Grill";
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
+  const title = pageTitles[normalizedPathname] ?? "Page introuvable | Istanbul Grill";
 
   return (
     <>
       <Helmet>
         <title>{title}</title>
+        <link rel="canonical" href={`${siteOrigin}${normalizedPathname}`} />
         <meta name="description" content="Découvrez le menu du restaurant Istanbul Grill à Cergy : sandwichs, assiettes, pizzas, desserts et boissons." />
       </Helmet>
 
