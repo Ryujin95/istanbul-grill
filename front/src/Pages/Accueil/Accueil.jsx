@@ -1,6 +1,19 @@
+import { useEffect } from 'react';
 import './Accueil.css'; 
 
+// Évite les doublons en StrictMode et lors des retours sur l’accueil.
+let backendWarmupStarted = false;
+
 const Accueil = () => {
+  useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
+
+    if (!apiUrl || backendWarmupStarted) return;
+
+    backendWarmupStarted = true;
+    fetch(`${apiUrl}/health`, { cache: 'no-store' }).catch(() => {});
+  }, []);
+
   return (
     <div className="accueil-container">
       <h2>Bienvenue au Restaurant</h2>
