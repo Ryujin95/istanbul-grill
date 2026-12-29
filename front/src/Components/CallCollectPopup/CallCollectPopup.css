@@ -1,0 +1,120 @@
+.call-collect-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(32rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #f0a728;
+  border-radius: 20px;
+  background: radial-gradient(circle at top, #491902, #1f0e0a 70%);
+  color: #fefefe;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.call-collect-dialog::backdrop {
+  background: rgba(15, 2, 1, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.call-collect-dialog[open] {
+  animation: call-collect-appear 180ms ease-out;
+}
+
+.call-collect-content {
+  position: relative;
+  padding: 3.5rem clamp(1.25rem, 5vw, 2.75rem) 2rem;
+  text-align: center;
+}
+
+.call-collect-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(240, 167, 40, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #f0a728;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.call-collect-close:hover {
+  background: rgba(240, 167, 40, 0.12);
+}
+
+.call-collect-brand {
+  color: #f8bb4c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.call-collect-content h2 {
+  margin: 0.75rem 0 1.25rem;
+  color: #f0a728;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.call-collect-subtitle {
+  margin: 0 0 1rem;
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.call-collect-description {
+  margin: 0 0 1.75rem;
+  color: #e0e0e0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.call-collect-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f0a728;
+  border-radius: 8px;
+  background: #f0a728;
+  color: #1f0e0a;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.call-collect-call:hover {
+  background: #f8bb4c;
+}
+
+.call-collect-number {
+  margin: 1rem 0 0;
+  color: #f8bb4c;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes call-collect-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-collect-dialog[open] {
+    animation: none;
+  }
+}

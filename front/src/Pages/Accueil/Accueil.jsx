@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import CallCollectPopup from '../../Components/CallCollectPopup/CallCollectPopup';
 import './Accueil.css'; 
 
 // Évite les doublons en StrictMode et lors des retours sur l’accueil.
@@ -15,6 +16,8 @@ const Accueil = () => {
   }, []);
 
   return (
+    <>
+    <CallCollectPopup />
     <div className="accueil-container">
       <h2>Bienvenue au Restaurant</h2>
       <h2>Istanbul Grill</h2>
@@ -38,6 +41,7 @@ const Accueil = () => {
         Alors poussez la porte du <strong>restaurant Istanbul Grill</strong> et venez vous régaler !
       </p>
     </div>
+    </>
   );
 };
 
