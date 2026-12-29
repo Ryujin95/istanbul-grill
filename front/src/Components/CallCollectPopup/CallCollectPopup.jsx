@@ -65,15 +65,9 @@ const CallCollectPopup = () => {
       className="call-collect-dialog"
       aria-labelledby="call-collect-title"
       aria-describedby="call-collect-subtitle call-collect-description"
-      onCancel={(event) => {
-        event.preventDefault();
-        closePopup();
-      }}
+      onCancel={(event) => event.preventDefault()}
       onClose={() => setIsOpen(false)}
       onKeyDown={handleKeyDown}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) closePopup();
-      }}
     >
       <div className="call-collect-content">
         <button
