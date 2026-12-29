@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { track } from '@vercel/analytics';
 import './CallCollectPopup.css';
 
 const sessionKey = 'istanbul-grill:call-and-collect-shown';
@@ -40,14 +39,6 @@ const CallCollectPopup = () => {
   const closePopup = () => {
     dialogRef.current?.close();
     setIsOpen(false);
-  };
-
-  const handleCall = () => {
-    try {
-      track('call_and_collect_click');
-    } catch {
-      // Une indisponibilité des statistiques ne doit pas empêcher l’appel.
-    }
   };
 
   const handleKeyDown = (event) => {
@@ -102,7 +93,7 @@ const CallCollectPopup = () => {
           Choisissez vos plats, appelez-nous pour passer votre commande et venez la
           récupérer directement au restaurant.
         </p>
-        <a className="call-collect-call" href="tel:0130322169" onClick={handleCall}>
+        <a className="call-collect-call" href="tel:0130322169">
           Appeler le restaurant
         </a>
         <p className="call-collect-number">01 30 32 21 69</p>
