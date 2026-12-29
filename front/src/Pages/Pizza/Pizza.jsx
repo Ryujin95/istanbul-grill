@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "../Entree/Entree.css";
 import { ErrorState, LoadingState } from "../../Components/MenuFeedback/MenuFeedback";
 import { useMenuData } from "../../hooks/useMenuData";
+import { scrollToTop } from "../../utils/scrollToTop";
+import MenuFilters from "../../Components/MenuFilters/MenuFilters";
 
 const Pizza = () => {
   const [categorieActive, setCategorieActive] = useState("pizza");
@@ -26,26 +28,14 @@ const Pizza = () => {
 
   const handleCategoryClick = (value) => {
     setCategorieActive(value);
-    if (dockLeft) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollToTop();
   };
 
   return (
     <div className={`entree-container ${dockLeft ? "filters-docked" : ""}`}>
       <h2>Nos {labelActif}</h2>
 
-      <div className={`category-buttons ${dockLeft ? "dock-left" : ""}`}>
-        {categories.map(cat => (
-          <button
-            key={cat.value}
-            className={categorieActive === cat.value ? "active" : ""}
-            onClick={() => handleCategoryClick(cat.value)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      <MenuFilters categories={categories} activeCategory={categorieActive} onChange={handleCategoryClick} dockLeft={dockLeft} />
 
       {categorieActive === "pide" && (
         <p className="description-categorie">

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "../Entree/Entree.css"; // réutilisation du CSS existant
 import { ErrorState, LoadingState } from "../../Components/MenuFeedback/MenuFeedback";
 import { useMenuData } from "../../hooks/useMenuData";
+import { scrollToTop } from "../../utils/scrollToTop";
+import MenuFilters from "../../Components/MenuFilters/MenuFilters";
 
 const Divers = () => {
   const [categorieActive, setCategorieActive] = useState("burger");
@@ -28,26 +30,14 @@ const Divers = () => {
 
   const handleCategoryClick = (value) => {
     setCategorieActive(value);
-    if (dockLeft) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollToTop();
   };
 
   return (
     <div className={`entree-container ${dockLeft ? "filters-docked" : ""}`}>
       <h2>Nos Divers - {labelActif}</h2>
 
-      <div className={`category-buttons ${dockLeft ? "dock-left" : ""}`}>
-        {categories.map(cat => (
-          <button
-            key={cat.value}
-            className={categorieActive === cat.value ? "active" : ""}
-            onClick={() => handleCategoryClick(cat.value)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      <MenuFilters categories={categories} activeCategory={categorieActive} onChange={handleCategoryClick} dockLeft={dockLeft} />
 
       {categorieActive === "pain_au_four" && (
         <p className="description-categorie">

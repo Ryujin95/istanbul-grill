@@ -9,7 +9,7 @@ import boissonsImage from '../assets/restaurant/boissons.webp';
 export const menuCategories = [
   { route: '/sandwich', label: 'Sandwichs', image: sandwichImage },
   { route: '/pizzas', label: 'Pizzas', image: pizzaImage },
-  { route: '/divers', label: 'Burgers', image: diversImage },
+  { route: '/divers', label: 'Divers', image: diversImage },
   { route: '/assiettes', label: 'Assiettes', image: assiettesImage },
   { route: '/entree', label: 'Entrées', image: entreeImage },
   { route: '/desserts', label: 'Desserts', image: dessertsImage },

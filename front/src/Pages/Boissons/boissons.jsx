@@ -2,6 +2,8 @@ import { useState } from "react";
 import "../Entree/Entree.css"; // On réutilise le même CSS que les entrées
 import { ErrorState, LoadingState } from "../../Components/MenuFeedback/MenuFeedback";
 import { useMenuData } from "../../hooks/useMenuData";
+import { scrollToTop } from "../../utils/scrollToTop";
+import MenuFilters from "../../Components/MenuFilters/MenuFilters";
 
 const Boissons = () => {
   const [categorieActive, setCategorieActive] = useState("sans_alcool");
@@ -20,17 +22,7 @@ const Boissons = () => {
     <div className="entree-container">
       <h2>Nos Boissons - {categories.find(c => c.value === categorieActive).label}</h2>
 
-      <div className="category-buttons">
-        {categories.map(cat => (
-          <button
-            key={cat.value}
-            className={categorieActive === cat.value ? "active" : ""}
-            onClick={() => setCategorieActive(cat.value)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      <MenuFilters categories={categories} activeCategory={categorieActive} onChange={(value) => { setCategorieActive(value); scrollToTop(); }} />
 
       {isLoading && <LoadingState />}
       {error && <ErrorState message={error} onRetry={reload} />}

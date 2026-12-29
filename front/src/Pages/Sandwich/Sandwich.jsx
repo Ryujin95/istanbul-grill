@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "./Sandwich.css";
 import { ErrorState, LoadingState } from "../../Components/MenuFeedback/MenuFeedback";
 import { useMenuData } from "../../hooks/useMenuData";
+import { scrollToTop } from "../../utils/scrollToTop";
+import MenuFilters from "../../Components/MenuFilters/MenuFilters";
 
 const Sandwich = () => {
   const [categorieActive, setCategorieActive] = useState("viande_blanche");
@@ -28,26 +30,14 @@ const Sandwich = () => {
   // Fonction centrale pour changer la catégorie et scroller en haut
   const handleCategoryClick = (value) => {
     setCategorieActive(value);
-    if (dockLeft) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollToTop();
   };
 
   return (
     <div className={`entree-container ${dockLeft ? "filters-docked" : ""}`}>
       <h2>Nos Sandwichs - {labelActif}</h2>
 
-      <div className={`category-buttons ${dockLeft ? "dock-left" : ""}`}>
-        {categories.map((cat) => (
-          <button
-            key={cat.value}
-            className={categorieActive === cat.value ? "active" : ""}
-            onClick={() => handleCategoryClick(cat.value)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      <MenuFilters categories={categories} activeCategory={categorieActive} onChange={handleCategoryClick} dockLeft={dockLeft} />
 
       {isLoading && <LoadingState />}
       {error && <ErrorState message={error} onRetry={reload} />}

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Header from "./Components/Header/Header";
@@ -14,6 +15,7 @@ import Divers from "./Pages/Divers/Divers";
 import MentionsLegales from "./Pages/CGU-MentionLegales/MentionsLegales";
 import CGU from "./Pages/CGU-MentionLegales/CGU";
 import NotFound from "./Pages/NotFound/NotFound";
+import { scrollToTop } from "./utils/scrollToTop";
 
 
 
@@ -34,7 +36,12 @@ const pageTitles = {
 const siteOrigin = "https://istanbul-grill-hytk.vercel.app";
 
 function AppContent() {
-  const { pathname } = useLocation();
+  const { pathname, key, hash } = useLocation();
+  const previousPathname = useRef(null);
+  useLayoutEffect(() => {
+    if (previousPathname.current !== pathname || !hash) scrollToTop();
+    previousPathname.current = pathname;
+  }, [pathname, key, hash]);
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const title = pageTitles[normalizedPathname] ?? "Page introuvable | Istanbul Grill";
 
