@@ -1,16 +1,9 @@
-body{
-  background: radial-gradient(circle, #491902,#0f0201 );
+body {
+  background-color: #0b0b0c;
+  background-image: radial-gradient(ellipse at 50% 0, rgba(255,255,255,.025), transparent 70%), repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, transparent 1px, transparent 4px);
 }
-.home{
-  color: antiquewhite;
-}
-.container {
-  width: 95%;
-  max-width: 1800px;
-  margin: 0 auto;
-}
-
-main {
-  min-height: 55vh;
-}
+main { min-height: 55vh; }
+.container { width: calc(100% - 48px); max-width: 1600px; margin: 0 auto; }
+footer p { line-height: 1.7; }
+footer a:hover { color: #fff !important; }
 

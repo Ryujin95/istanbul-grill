@@ -9,7 +9,7 @@
   overflow: auto;
   border: 1px solid #f0a728;
   border-radius: 20px;
-  background: radial-gradient(circle at top, #491902, #1f0e0a 70%);
+  background: radial-gradient(circle at top, #27201a, #111112 70%);
   color: #fefefe;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
 }
@@ -88,17 +88,17 @@
   justify-content: center;
   min-height: 50px;
   padding: 0.85rem 1rem;
-  border: 1px solid #f0a728;
+  border: 1px solid #d9151a;
   border-radius: 8px;
-  background: #f0a728;
-  color: #1f0e0a;
+  background: #d9151a;
+  color: #fff;
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
 }
 
 .call-collect-call:hover {
-  background: #f8bb4c;
+  background: #ed2227;
 }
 
 .call-collect-number {

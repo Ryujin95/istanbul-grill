@@ -47,16 +47,19 @@ const Footer = () => {
   
   const styles = {
     footer: {
-      background: 'radial-gradient(circle, #491902, #0f0201)',
+      background: '#080808',
+      borderTop: '1px solid #292929',
       color: '#fff',
       textAlign: 'center',
-      padding: '20px',
-      marginTop: '40px'
+      padding: '44px 24px 24px',
+      marginTop: '0'
     },
     container: {
       display: 'flex',
-      justifyContent: 'center',
-      gap: '4rem',
+      justifyContent: 'space-between',
+      gap: '2rem',
+      maxWidth: '1440px',
+      margin: '0 auto',
       flexWrap: 'wrap',
       textAlign: 'left'
     },
@@ -64,12 +67,12 @@ const Footer = () => {
       minWidth: '200px'
     },
     h3: {
-      color: '#f5a623',
+      color: '#fff',
       marginBottom: '0.5rem',
-      fontSize: '1.3rem'
+      fontSize: '1.1rem'
     },
     link: {
-      color: '#f5a623',
+      color: '#c4b498',
       textDecoration: 'none',
       display: 'block',
       marginBottom: '0.3rem'

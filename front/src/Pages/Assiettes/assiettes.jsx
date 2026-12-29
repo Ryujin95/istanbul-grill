@@ -75,8 +75,8 @@ const Assiettes = () => {
                   <strong>Ingrédients :</strong> {item.ingredients}
                 </p>
               )}
-              <p>
-                <strong>Prix :</strong> {item.prix}
+              <p className="menu-price">
+                <strong>Prix :</strong><span>{item.prix}</span>
               </p>
             </div>
           ))}

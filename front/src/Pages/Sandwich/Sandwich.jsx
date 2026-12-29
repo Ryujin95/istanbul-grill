@@ -71,11 +71,11 @@ const Sandwich = () => {
                   <strong>Ingrédients :</strong> {item.ingredients}
                 </p>
               )}
-              <p>
-                <strong>Prix seul :</strong> {item.prix_seul}
+              <p className="menu-price">
+                <strong>Prix seul :</strong><span>{item.prix_seul}</span>
               </p>
-              <p>
-                <strong>Avec frites :</strong> {item.prix_frites}
+              <p className="menu-price">
+                <strong>Avec frites :</strong><span>{item.prix_frites}</span>
               </p>
             </div>
           ))}

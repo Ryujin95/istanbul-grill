@@ -74,7 +74,7 @@ const Divers = () => {
                 />
               )}
               <h3>{item.nom}</h3>
-              <p><strong>Prix :</strong> {item.prix}</p>
+              <p className="menu-price"><strong>Prix :</strong><span>{item.prix}</span></p>
               {item.ingredients && (
                 <p><strong>Ingrédients :</strong> {item.ingredients}</p>
               )}

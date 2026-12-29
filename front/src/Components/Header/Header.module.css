@@ -1,367 +1,50 @@
-.header {
-    background: radial-gradient(circle, #491902, #0f0201);
-    padding: clamp(1rem, 3vw, 2rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: sticky;
-    z-index: 1000;
-  }
-
-  .topBar {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logoHalal {
-    height: 110px;
-    width: 110px;
-    border-radius: 50%;
-  }
-
-  .logo7j7 {
-    height: 110px;
-    width: 110px;
-    border-radius: 50%;
-    background-color: #772905;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    transform: rotate(20deg);
-  }
-
-  .logo7j7 h5 {
-    font-size: 24px;
-    margin: 0;
-  }
-
-  .logo7j7 h6 {
-    font-size: 12px;
-    margin: 0;
-  }
-
-  .enseigne {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .enseigne h4 {
-    color: white;
-    font-size: 2rem;
-    margin: 0;
-    font-family: 'Georgia', serif;
-    letter-spacing: 2px;
-  }
-
-  .enseigne h1 {
-    color: #f5a623;
-    font-size: 5rem;
-    font-family: 'Georgia', serif;
-    margin: 0;
-    text-shadow: 2px 2px 2px black;
-  }
-
-  .enseigne h1 span {
-    font-size: 6rem;
-  }
-
-  .grill {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .grill h3 {
-    font-size: 2rem;
-    color: white;
-    font-style: italic;
-    margin: 0;
-    font-weight: bold;
-  }
-
-  .grill p {
-    width: 80px;
-    height: 8px;
-    background-color: #f0a728;
-    border-radius: 5px;
-    margin: 0;
-  }
-
-  /* Navigation */
-  .nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: clamp(0.75rem, 3vw, 2.5rem);
-    margin-top: clamp(1rem, 3vw, 2rem);
-  }
-
-  .menuToggle {
-    display: none;
-  }
-
-  .mobileControls {
-    display: none;
-  }
-
-.navItem, .navItemPlats, .dropdownToggle {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    font-size: 1.1rem;
-    padding: 0.5rem 1rem;
-    border: 2px solid white;
-    border-radius: 5px;
-    background: transparent;
-    cursor: pointer;
-    display: inline-flex;    /* <-- */
-    align-items: center;     /* <-- */
-    justify-content: center; /* <-- */
-    height: 42px;            /* <-- */
-    width: 110px;
-  }
-
-  .dropdownToggle {
-    font-family: inherit;
-    line-height: 1;
-  }
-
-  .navItemPlats{
-    margin-top: 0;
-  }
-
-  .navItem:hover {
-    background: white;
-    color: #491902;
-  }
-  .dropdown {
-    position: relative;
-    display: inline-block;
-    padding: 0;
-  }
-
-  .dropbtn {
-    background-color: transparent;
-    color: white;
-    padding: 10px;
-    font-size: 16px;
-    border: none;
-    cursor: pointer;
-  }
-
-  .dropdownContent {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: transparent;
-    box-shadow: none;
-    z-index: 1;
-  }
-
-  .dropdownContent .navItem {
-    color: white;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-    background-color: #6f2a0a;
-  }
-
-  .dropdownContent .navItem:hover {
-    background-color: white;
-    color: #491902;
-  }
-
-  .dropdownContent .navItem.active::after {
-    display: none;
-  }
-
-  .open .dropdownContent {
-    display: block;
-  }
-
-  .dropdown:hover .dropbtn {
-    background-color: #772905;
-  }
-  .navItem:focus-visible {
-    outline: 3px solid #f0a728;
-    outline-offset: 3px;
-  }
-  .navItem {
-    position: relative;
-    overflow: hidden;
-    transition: color 0.3s ease;
-    z-index: 1;
-  }
-
-  .navItem::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: white;
-    z-index: 0;
-    transition: left 0.3s ease;
-  }
-
-  .navItem:hover::before {
-    left: 0;
-  }
-
-  .navItem span {
-    position: relative;
-    z-index: 2;
-  }
-  .navItem.active::after {
-    content: "";
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    width: 60%;
-    height: 3px;
-    background-color: white;
-    transform: translateX(-50%);
-    border-radius: 5px;
-  }
-  .navItem.active {
-    padding-bottom: 0.7rem;
-  }
-
-  @media (max-width: 768px) {
-    .topBar {
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .logoHalal, .logo7j7 {
-      display: none;
-    }
-
-    .enseigne h1 {
-      font-size: 3rem;
-    }
-
-    .enseigne h4 {
-      font-size: 1.2rem;
-    }
-
-    .grill h3 {
-      font-size: 1.5rem;
-    }
-
-    .grill p {
-      width: 50px;
-      height: 5px;
-    }
-
-    .menuToggle {
-      width: 48px;
-      height: 48px;
-      min-height: 48px;
-      margin: 0;
-      padding: 0.65rem 0.7rem;
-      border: 2px solid #f0a728;
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .menuToggle span {
-      width: 100%;
-      height: 2px;
-      border-radius: 99px;
-      background: #ffffff;
-    }
-
-    .mobileControls {
-      display: grid;
-      width: 100%;
-      grid-template-columns: 1fr 48px 1fr;
-      align-items: center;
-      margin-top: 0.75rem;
-    }
-
-    .mobileHalalLogo,
-    .mobileHours {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-    }
-
-    .mobileHalalLogo {
-      object-fit: cover;
-      justify-self: start;
-    }
-
-    .mobileHours {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: #772905;
-      color: white;
-      line-height: 1;
-      transform: rotate(12deg);
-      justify-self: end;
-    }
-
-    .mobileHours strong {
-      font-size: 0.8rem;
-    }
-
-    .mobileHours span {
-      margin-top: 0.2rem;
-      font-size: 0.42rem;
-      font-weight: 700;
-    }
-
-    .nav {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .navOpen {
-      display: flex;
-    }
-
-    .navItem, .dropdownToggle {
-      width: min(100%, 320px);
-      text-align: center;
-    }
-
-    .navItemPlats{
-      margin-top: 0;
-      width: 100%;
-    }
-
-    .dropdown {
-      width: min(100%, 320px);
-    }
-    .dropdownContent {
-      position: relative;
-      z-index: 3;
-      top: 0;
-      width: 100%;
-      background: none;
-    }
-  }
+.header { position: sticky; top: 0; z-index: 1000; background: linear-gradient(110deg, #101010, #080808); border-bottom: 1px solid #252525; }
+.headerInner { max-width: 1680px; min-height: 104px; margin: auto; padding: 12px clamp(20px, 2.5vw, 40px); display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brandLink { position: relative; display: block; width: 145px; height: 72px; }
+.enseigne { position: absolute; top: 50%; left: 0; display: flex; flex-direction: column; align-items: center; text-align: center; transform: translateY(-50%) scale(.32); transform-origin: left center; width: max-content; }
+.enseigne h4 { color: white; font-size: 2rem; margin: 0; font-family: Georgia, serif; letter-spacing: 2px; }
+.enseigne h1 { color: #f5a623; font-size: 5rem; font-family: Georgia, serif; margin: 0; text-shadow: 2px 2px 2px black; line-height: normal; }
+.enseigne h1 span { font-size: 6rem; }
+.grill { display: flex; align-items: center; gap: 1rem; }
+.grill h3 { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 2rem; color: white; font-style: italic; margin: 0; font-weight: bold; }
+.grill p { width: 80px; height: 8px; background-color: #f0a728; border-radius: 5px; margin: 0; }
+.logoHalal { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; flex-shrink: 0; }
+.logo7j7 { --badge-size: 52px; width: var(--badge-size); height: var(--badge-size); border-radius: 50%; background-color: #772905; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; transform: rotate(20deg); flex-shrink: 0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.logo7j7 h5 { font-size: calc(var(--badge-size) * 24 / 110); margin: 0; }
+.logo7j7 h6 { font-size: calc(var(--badge-size) * 12 / 110); margin: 0; }
+.nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(14px, 1.4vw, 26px); }
+.navItem { display: inline-flex; position: relative; align-items: center; min-height: 48px; color: #f5f5f5; font-size: clamp(14px, 1.05vw, 17px); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.navItem::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 4px; background: #e21a1a; border-radius: 1px; transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
+.navItem:hover::after, .navItem.active::after { transform: scaleX(1); }
+.phoneLink { display: inline-flex; gap: 12px; align-items: center; justify-content: center; padding: 15px 20px; border-radius: 26px; background: linear-gradient(#e51217, #bb080e); color: white; font-weight: 800; font-size: clamp(16px, 1.3vw, 21px); text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px rgba(255,255,255,.1); }
+.phoneLink:hover { background: #ed2026; }
+.menuToggle, .mobileDropdown { display: none; }
+@media (max-width: 1220px) {
+  .headerInner { position: relative; justify-content: space-between; gap: 18px; min-height: 96px; }
+  .phoneLink { margin-left: auto; }
+  .menuToggle { width: 44px; height: 44px; padding: 11px 9px; display: flex; flex-direction: column; justify-content: center; gap: 5px; border: 1px solid #565656; border-radius: 7px; background: #171717; cursor: pointer; }
+  .menuToggle span { width: 100%; height: 2px; background: #fff; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #101010; border-bottom: 1px solid #49402a; padding: 12px 24px 24px; box-shadow: 0 14px 24px rgba(0,0,0,.4); max-height: calc(100dvh - 96px); overflow-y: auto; }
+  .navOpen { display: flex; align-items: stretch; flex-direction: column; gap: 2px; }
+  .navItem { font-size: 17px; padding: 9px 12px; min-height: 46px; border-radius: 5px; }
+  .navItem::after { left: 12px; right: auto; width: 26px; height: 2px; bottom: 4px; }
+  .desktopDishLink { display: none; }
+  .mobileDropdown { display: block; }
+  .platsToggle { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; border: 0; padding: 9px 12px; background: transparent; color: white; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; }
+  .dropdownContent { display: none; padding: 0 12px; margin: 2px 0 8px; border-left: 2px solid #d41319; }
+  .dropdownContent.open { display: flex; flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .headerInner { min-height: 84px; padding: 8px 12px; gap: 8px; }
+  .brand { gap: 6px; }
+  .brandLink { width: 100px; height: 64px; }
+  .enseigne { transform: translateY(-50%) scale(.23); }
+  .logoHalal { width: 42px; height: 42px; }
+  .logo7j7 { --badge-size: 42px; }
+  .phoneLink { width: 36px; height: 40px; padding: 8px; border-radius: 6px; gap: 0; }
+  .phoneLink span { display: none; }
+  .menuToggle { width: 36px; height: 40px; padding: 9px 7px; flex-shrink: 0; }
+  .nav { max-height: calc(100dvh - 84px); }
+}
 

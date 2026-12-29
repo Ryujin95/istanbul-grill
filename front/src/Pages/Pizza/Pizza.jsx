@@ -78,7 +78,7 @@ const Pizza = () => {
               )}
               <h3>{pizza.nom}</h3>
               <p><strong>Ingrédients :</strong> {pizza.ingredients}</p>
-              <p><strong>Prix :</strong> {pizza.prix}</p>
+              <p className="menu-price"><strong>Prix :</strong><span>{pizza.prix}</span></p>
             </div>
           ))}
       </div>}
